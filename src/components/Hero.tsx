@@ -113,7 +113,10 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
         Computer Science undergraduate skilled in <span className="text-foreground/95 font-medium">Java</span>,{' '}
         <span className="text-foreground/95 font-medium">Python</span>, and{' '}
         <span className="text-foreground/95 font-medium">SQL</span> — building full-stack web applications with
-        React, Next.js, and Supabase.
+        React, Next.js, and Supabase.{' '}
+        <span className="text-foreground/95 font-medium">
+          Available for freelance projects and full-time roles.
+        </span>
       </p>
     </motion.div>
 
