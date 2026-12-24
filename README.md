@@ -71,7 +71,8 @@ The production bundle is generated in the `dist/` folder.
 ```text
 ├── public/
 │   ├── images/
-│   │   ├── pp-monogram.svg        # Favicon
+│   │   ├── pp-favicon.png         # Browser tab favicon
+│   │   ├── pp-monogram.png        # Navbar interlocking PP monogram mask
 │   │   └── profile.png            # Hero 3D tilted portrait photo
 │   └── projects/
 │       ├── safarnama.svg          # Project preview mockups
