@@ -83,7 +83,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
                   src={project.image}
                   alt={`${project.title} preview`}
-                  className={`w-full h-auto max-h-[400px] object-cover object-center transition-all duration-700 ${
+                  className={`w-full h-auto max-h-[260px] md:max-h-[400px] object-cover object-center transition-all duration-700 ${
                     exiting ? 'grayscale' : 'grayscale-0'
                   }`}
                 />

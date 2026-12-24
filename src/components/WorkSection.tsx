@@ -127,18 +127,18 @@ export const WorkSection: React.FC = () => {
                   initial={{ opacity: 0 }}
                   className="absolute inset-0 rounded-[inherit] bg-gradient-to-r from-primary/[0.05] to-transparent pointer-events-none"
                 />
-                <div className="md:col-span-2 font-mono text-xs text-muted-foreground flex flex-col justify-between gap-4 relative">
+                <div className="md:col-span-2 font-mono text-xs text-muted-foreground flex flex-col justify-between gap-3 md:gap-4 relative">
                   <span className="tabular-nums font-medium">{project.year}</span>
                   <motion.div
                     variants={{ hover: { scale: 1.04 } }}
                     initial={{ scale: 1 }}
-                    className="hidden md:block w-full aspect-square border border-border overflow-hidden bg-muted/40 rounded-lg"
+                    className="w-full aspect-[16/9] md:aspect-square border border-border overflow-hidden bg-muted/40 rounded-lg"
                   >
                     <img
                       src={project.image}
                       alt={`${project.title} preview thumbnail`}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </motion.div>
                 </div>
