@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <g fill="none" stroke="#c4b5fd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left P -->
+    <path d="M 32 94 L 32 28 L 54 28 C 66 28 66 56 54 56 L 32 56" />
+    <!-- Right overlapping P -->
+    <path d="M 60 94 L 60 36 L 82 36 C 94 36 94 64 82 64 L 60 64" />
+    <!-- Left feather accent -->
+    <path d="M 28 42 L 15 35 M 28 61 L 13 54 M 28 80 L 16 73" stroke-width="3" stroke="#a78bfa" />
+    <!-- Right feather accent -->
+    <path d="M 92 46 L 106 39 M 90 62 L 104 55 M 78 82 L 92 75" stroke-width="3" stroke="#a78bfa" />
+  </g>
+</svg>

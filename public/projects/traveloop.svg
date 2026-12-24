@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="100%" stop-color="#140c24" />
+    </linearGradient>
+    <radialGradient id="glow2" cx="28%" cy="32%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#070a12" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#bg2)" />
+  <rect width="960" height="540" fill="url(#glow2)" />
+
+  <rect x="48" y="38" width="864" height="464" rx="14" fill="#0c0b14" stroke="#252238" stroke-width="1.5" />
+  <rect x="48" y="38" width="864" height="46" rx="14" fill="#13111f" />
+  <rect x="48" y="70" width="864" height="14" fill="#13111f" />
+  <line x1="48" y1="84" x2="912" y2="84" stroke="#252238" stroke-width="1" />
+  <circle cx="76" cy="61" r="5" fill="#f472b6" opacity="0.8" />
+  <circle cx="96" cy="61" r="5" fill="#c084fc" opacity="0.8" />
+  <circle cx="116" cy="61" r="5" fill="#7dd3fc" opacity="0.8" />
+  <text x="148" y="65" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="13">traveloop · day-wise trip planner</text>
+  <rect x="740" y="49" width="150" height="24" rx="5" fill="#7dd3fc" fill-opacity="0.14" stroke="#7dd3fc" stroke-opacity="0.5" />
+  <text x="815" y="65" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="10">READ-ONLY SHARE</text>
+
+  <!-- Day-wise Itinerary -->
+  <rect x="76" y="108" width="490" height="366" rx="10" fill="#110f1b" stroke="#252238" />
+  <text x="102" y="142" fill="#f4f4f5" font-family="Inter, sans-serif" font-size="18" font-weight="600">Itinerary Timeline</text>
+  <text x="102" y="164" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">NEXT.JS · POSTGRESQL · RLS</text>
+
+  <!-- Vertical timeline line -->
+  <line x1="122" y1="204" x2="122" y2="424" stroke="#2e2944" stroke-width="2" />
+
+  <circle cx="122" cy="216" r="7" fill="#c084fc" />
+  <rect x="148" y="192" width="392" height="62" rx="8" fill="#171425" stroke="#2b2540" />
+  <text x="166" y="218" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="10">DAY 01 · ARRIVAL</text>
+  <text x="166" y="239" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="13" font-weight="500">Check-in · Old City Walk · Local Dinner</text>
+
+  <circle cx="122" cy="306" r="7" fill="#7dd3fc" />
+  <rect x="148" y="282" width="392" height="62" rx="8" fill="#171425" stroke="#2b2540" />
+  <text x="166" y="308" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10">DAY 02 · EXPLORE</text>
+  <text x="166" y="329" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="13" font-weight="500">Heritage Museum · Boat Ride · Sunset Point</text>
+
+  <circle cx="122" cy="396" r="7" fill="#f472b6" />
+  <rect x="148" y="372" width="392" height="62" rx="8" fill="#171425" stroke="#2b2540" />
+  <text x="166" y="398" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="10">DAY 03 · RETURN</text>
+  <text x="166" y="419" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="13" font-weight="500">Souvenir Stop · Departure Notes</text>
+
+  <!-- Right column: Budget + Packing + Security -->
+  <rect x="590" y="108" width="294" height="148" rx="10" fill="#110f1b" stroke="#252238" />
+  <text x="614" y="140" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">BUDGET TRACKER</text>
+  <text x="614" y="176" fill="#f4f4f5" font-family="Inter, sans-serif" font-size="26" font-weight="600">₹18,500</text>
+  <text x="728" y="176" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="11">/ ₹25,000</text>
+  <rect x="614" y="198" width="246" height="10" rx="5" fill="#1f1b2e" />
+  <rect x="614" y="198" width="182" height="10" rx="5" fill="#a855f7" />
+  <text x="614" y="232" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="11">74% allocated</text>
+
+  <rect x="590" y="276" width="294" height="120" rx="10" fill="#110f1b" stroke="#252238" />
+  <text x="614" y="306" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">PACKING LIST</text>
+  <g font-family="Inter, sans-serif" font-size="12" fill="#d4d4d8">
+    <rect x="614" y="322" width="12" height="12" rx="3" fill="#a855f7" />
+    <text x="636" y="332">ID cards &amp; tickets</text>
+    <rect x="614" y="346" width="12" height="12" rx="3" fill="#a855f7" />
+    <text x="636" y="356">Chargers &amp; powerbank</text>
+    <rect x="614" y="370" width="12" height="12" rx="3" fill="none" stroke="#52525b" />
+    <text x="636" y="380" fill="#71717a">Travel medical kit</text>
+  </g>
+
+  <rect x="590" y="416" width="294" height="58" rx="10" fill="#151026" stroke="#7c3aed" stroke-opacity="0.55" />
+  <text x="614" y="441" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">DATA SECURITY</text>
+  <text x="614" y="460" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="12" font-weight="500">Row Level Security (RLS) enforced</text>
+</svg>
