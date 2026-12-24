@@ -96,14 +96,14 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
           initial={{ scale: 0.96, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.55 }}
-          className="bezel-shell !rounded-full !p-2"
+          className="bezel-shell !rounded-full !p-2 w-52 h-52 md:w-64 md:h-64 aspect-square"
         >
           <TiltedCard
             imageSrc="/images/profile.png"
             altText="Pratvi Patel, Web & Full-Stack Developer based in Bharuch, India"
             scaleOnHover={1.22}
             rotateAmplitude={14}
-            className="w-48 h-48 md:w-60 md:h-60"
+            className="w-full h-full"
           />
         </motion.div>
       </div>
@@ -124,7 +124,7 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, ease: EASE, delay: 0.75 }}
-      className="mt-14 flex flex-wrap items-center gap-6"
+      className="mt-10 md:mt-14 flex flex-wrap items-center gap-x-5 gap-y-4 md:gap-6"
     >
       <a
         href="#work"

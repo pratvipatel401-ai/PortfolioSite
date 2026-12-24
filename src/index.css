@@ -448,8 +448,6 @@ p {
 /* Tilted 3D Card */
 .tilted-card-figure {
   position: relative;
-  width: 100%;
-  height: 100%;
   perspective: 800px;
   display: flex;
   flex-direction: column;
