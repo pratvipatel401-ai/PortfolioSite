@@ -15,6 +15,7 @@ interface GooeyNavProps {
   colors?: number[];
   initialActiveIndex?: number;
   activeIndexOverride?: number;
+  onSelect?: (index: number) => void;
 }
 
 export const GooeyNav: React.FC<GooeyNavProps> = ({
@@ -27,6 +28,7 @@ export const GooeyNav: React.FC<GooeyNavProps> = ({
   colors = [1, 2, 3, 1, 2, 3, 1, 4],
   initialActiveIndex = 0,
   activeIndexOverride,
+  onSelect,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLUListElement>(null);
@@ -97,9 +99,10 @@ export const GooeyNav: React.FC<GooeyNavProps> = ({
     textRef.current.textContent = li.textContent || '';
   };
 
-  const activate = (li: HTMLElement, index: number) => {
+  const activate = (li: HTMLElement, index: number, notifyParent = true) => {
     if (activeIndex === index) return;
     setActiveIndex(index);
+    if (notifyParent) onSelect?.(index);
     updateEffectPosition(li);
     if (filterRef.current) {
       filterRef.current.querySelectorAll('.particle').forEach((p) => p.remove());
@@ -113,10 +116,15 @@ export const GooeyNav: React.FC<GooeyNavProps> = ({
   };
 
   useEffect(() => {
-    if (typeof activeIndexOverride === 'number' && activeIndexOverride !== activeIndex) {
+    if (typeof activeIndexOverride !== 'number' || activeIndexOverride === activeIndex) return;
+    const li = navRef.current?.querySelectorAll('li')[activeIndexOverride] as HTMLElement | undefined;
+    if (li) {
+      activate(li, activeIndexOverride, false);
+    } else {
       setActiveIndex(activeIndexOverride);
     }
-  }, [activeIndexOverride, activeIndex]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIndexOverride]);
 
   useEffect(() => {
     if (!navRef.current || !containerRef.current) return;

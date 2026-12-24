@@ -19,30 +19,65 @@ export const Header: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume })
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const navRef = useRef<HTMLElement>(null);
+  const clickLockRef = useRef<number>(0);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.querySelector(item.href)).filter(
-      (el): el is Element => Boolean(el)
+      (el): el is HTMLElement => el instanceof HTMLElement
     );
     if (sections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          const id = `#${visible[0].target.id}`;
-          const idx = NAV_ITEMS.findIndex((item) => item.href === id);
-          if (idx !== -1) setActiveIdx(idx);
-        }
-      },
-      { rootMargin: '-35% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+    let rafId = 0;
 
+    const updateActive = () => {
+      rafId = 0;
+      if (performance.now() < clickLockRef.current) return;
+
+      // At very bottom of page, always highlight the last section (Contact)
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+      if (nearBottom) {
+        setActiveIdx(NAV_ITEMS.length - 1);
+        return;
+      }
+
+      // Reading line ~38% down from top of viewport
+      const readingLine = window.innerHeight * 0.38;
+      let currentIdx = 0;
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].getBoundingClientRect();
+        if (rect.top <= readingLine) {
+          currentIdx = i;
+        }
+      }
+      setActiveIdx(currentIdx);
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateActive);
+    };
+
+    // Observe all sections + viewport scroll so tall/short sections & fast scrolls always sync
+    const observer = new IntersectionObserver(scheduleUpdate, {
+      threshold: [0, 0.25, 0.5, 0.75, 1],
+    });
     sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    updateActive();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
+
+  const handleNavSelect = (idx: number) => {
+    clickLockRef.current = performance.now() + 750;
+    setActiveIdx(idx);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -85,7 +120,12 @@ export const Header: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume })
         </a>
 
         <div className="hidden md:block">
-          <GooeyNav items={NAV_ITEMS} initialActiveIndex={0} activeIndexOverride={activeIdx} />
+          <GooeyNav
+            items={NAV_ITEMS}
+            initialActiveIndex={0}
+            activeIndexOverride={activeIdx}
+            onSelect={handleNavSelect}
+          />
         </div>
 
         <div className="hidden md:flex items-center gap-4">
@@ -124,8 +164,15 @@ export const Header: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume })
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 py-3 px-3 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors font-mono"
+                    onClick={() => {
+                      handleNavSelect(idx);
+                      setOpen(false);
+                    }}
+                    className={`flex items-center gap-3 py-3 px-3 rounded-lg text-sm transition-colors font-mono ${
+                      activeIdx === idx
+                        ? 'text-primary bg-primary/10'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/30'
+                    }`}
                   >
                     <span className="text-primary/60 text-xs" aria-hidden="true">
                       0{idx + 1}.
